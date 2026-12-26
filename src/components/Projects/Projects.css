@@ -26,22 +26,59 @@
 }
 
 .project-media {
+  position: relative;
   aspect-ratio: 16 / 10;
   width: 100%;
   overflow: hidden;
-  background-color: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+}
+
+.project-media:not(.is-loaded) {
+  background-image: linear-gradient(
+    110deg,
+    var(--bg-elevated) 8%,
+    rgba(255, 255, 255, 0.06) 18%,
+    var(--bg-elevated) 33%
+  );
+  background-size: 200% 100%;
+  animation: media-shimmer 1.4s linear infinite;
+}
+
+@keyframes media-shimmer {
+  to {
+    background-position-x: -200%;
+  }
 }
 
 .project-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.project-media.is-loaded .project-image {
+  opacity: 1;
 }
 
 .project-card:hover .project-image {
   transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-media:not(.is-loaded) {
+    animation: none;
+  }
+
+  .project-image {
+    transition: none;
+  }
+
+  .project-card:hover .project-image {
+    transform: none;
+  }
 }
 
 .project-body {

@@ -1,13 +1,15 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 import "./Contacts.css";
+
+const REQUEST_TIMEOUT_MS = 8000;
 
 function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [errorField, setErrorField] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const submittingRef = useRef(false);
 
   const validateEmail = (value) => {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,6 +18,8 @@ function ContactForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (submittingRef.current) return;
 
     setErrorMessage("");
     setErrorField("");
@@ -38,7 +42,12 @@ function ContactForm() {
       email: email.trim(),
     };
 
-    setLoading(true);
+    submittingRef.current = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT_MS
+    );
 
     try {
       const response = await fetch(
@@ -49,23 +58,27 @@ function ContactForm() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(data),
+          signal: controller.signal,
         }
       );
 
       if (response.ok) {
-        setSuccessMessage("Thanks! Your details are in — I'll be in touch soon.");
+        setSuccessMessage("I will get back to you soon. Thank you!");
         setName("");
         setEmail("");
       } else {
-        setErrorMessage("The message didn't go through. Please try again.");
+        setErrorMessage("Please try again.");
       }
     } catch (error) {
       console.error("Error:", error);
       setErrorMessage(
-        "We couldn't reach the server. Check your connection and try again."
+        error.name === "AbortError"
+          ? "The server took too long to respond. Please try again."
+          : "We couldn't reach the server. Please try again."
       );
     } finally {
-      setLoading(false);
+      window.clearTimeout(timeoutId);
+      submittingRef.current = false;
     }
   };
 
@@ -189,8 +202,8 @@ function ContactForm() {
                 />
               </div>
 
-              <button type="submit" className="submit-btn" disabled={loading}>
-                {loading ? "Sending…" : "Send message"}
+              <button type="submit" className="submit-btn">
+                Send
               </button>
 
               <div className="form-status" role="status" aria-live="polite">
