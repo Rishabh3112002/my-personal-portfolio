@@ -1,87 +1,6 @@
-import { useRef, useState } from "react";
 import "./Contacts.css";
 
-const REQUEST_TIMEOUT_MS = 8000;
-
-function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
-  const [errorField, setErrorField] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
-  const submittingRef = useRef(false);
-
-  const validateEmail = (value) => {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(String(value).trim().toLowerCase());
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    if (submittingRef.current) return;
-
-    setErrorMessage("");
-    setErrorField("");
-    setSuccessMessage("");
-
-    if (!name.trim()) {
-      setErrorMessage("Please enter your name.");
-      setErrorField("name");
-      return;
-    }
-
-    if (!validateEmail(email)) {
-      setErrorMessage("Please enter a valid email address.");
-      setErrorField("email");
-      return;
-    }
-
-    const data = {
-      name: name.trim(),
-      email: email.trim(),
-    };
-
-    submittingRef.current = true;
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(
-      () => controller.abort(),
-      REQUEST_TIMEOUT_MS
-    );
-
-    try {
-      const response = await fetch(
-        "https://email-server-lp4z.onrender.com/api/url/update",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-          signal: controller.signal,
-        }
-      );
-
-      if (response.ok) {
-        setSuccessMessage("I will get back to you soon. Thank you!");
-        setName("");
-        setEmail("");
-      } else {
-        setErrorMessage("Please try again.");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      setErrorMessage(
-        error.name === "AbortError"
-          ? "The server took too long to respond. Please try again."
-          : "We couldn't reach the server. Please try again."
-      );
-    } finally {
-      window.clearTimeout(timeoutId);
-      submittingRef.current = false;
-    }
-  };
-
+function Contacts() {
   return (
     <section id="contacts" className="contact-main section" aria-labelledby="contact-title">
       <div className="site-container">
@@ -96,7 +15,7 @@ function ContactForm() {
             <p className="contact-desc">
               Let&apos;s turn ideas into reality! Whether it&apos;s a project, a
               partnership, or just a chat, I&apos;m excited to hear from you.
-              Fill out the form or reach out through my socials, and I&apos;ll
+              Send me an email or reach out through my socials, and I&apos;ll
               get back to you!
             </p>
 
@@ -159,62 +78,26 @@ function ContactForm() {
           </div>
 
           <div className="contact-right">
-            <form onSubmit={handleSubmit} className="contact-form" noValidate>
-              <div className="form-group">
-                <label htmlFor="name">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  autoComplete="name"
-                  placeholder="Your name"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (errorField === "name") {
-                      setErrorMessage("");
-                      setErrorField("");
-                    }
-                  }}
-                  aria-invalid={errorField === "name"}
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errorField === "email") {
-                      setErrorMessage("");
-                      setErrorField("");
-                    }
-                  }}
-                  aria-invalid={errorField === "email"}
-                  required
-                />
-              </div>
-
-              <button type="submit" className="submit-btn">
-                Send
-              </button>
-
-              <div className="form-status" role="status" aria-live="polite">
-                {successMessage && (
-                  <p className="success-message">{successMessage}</p>
-                )}
-              </div>
-              <div className="form-status" role="alert">
-                {errorMessage && <p className="error-message">{errorMessage}</p>}
-              </div>
-            </form>
+            <p className="contact-email-label">Email me</p>
+            <a
+              className="contact-email"
+              href="mailto:rishabh.kathiravan@gmail.com"
+            >
+              rishabh.kathiravan@gmail.com
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -228,4 +111,4 @@ function ContactForm() {
   );
 }
 
-export default ContactForm;
+export default Contacts;
