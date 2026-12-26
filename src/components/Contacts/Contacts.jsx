@@ -139,7 +139,7 @@ function ContactForm() {
               </a>
               <a
                 className="contact-icon-link"
-                href="https://www.instagram.com/rishhh31/"
+                href="https://www.instagram.com/rishh.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

@@ -10,6 +10,7 @@ import Experience from "../../components/Experience/Experience";
 import projects from "../../models/projects";
 import experiences from "../../models/experiences";
 import Contacts from "../../components/Contacts/Contacts";
+import SocialFab from "../../components/SocialFab/SocialFab";
 import SEO from "../../components/SEO/SEO";
 
 function Home() {
@@ -42,6 +43,7 @@ function Home() {
       ) : (
         <div className="home-page-main">
           <Navbar />
+          <SocialFab />
           <main id="main-content" className="home-page" tabIndex={-1}>
             <Landing />
             <About />
