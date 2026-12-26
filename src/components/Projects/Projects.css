@@ -25,6 +25,17 @@
   transform: translateY(-3px);
 }
 
+.project-tags {
+  margin-bottom: 1.25rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
 .project-media {
   position: relative;
   aspect-ratio: 16 / 10;

@@ -1,36 +1,34 @@
-import faceTagImage from "../assets/projects/facetag.webp";
-import dwarfUrlImage from "../assets/projects/dwarfurl.webp";
-import faceMaskImage from "../assets/projects/facemask.webp";
-import suicidalTextImage from "../assets/projects/suicidal-text.webp";
+import stuverseImage from "../assets/projects/stuverse.webp";
+import gearGptImage from "../assets/projects/geargpt.webp";
+import forgImage from "../assets/projects/forg.webp";
 
 const projects = [
   {
-    title: "FaceTag",
+    title: "Stuverse",
     content:
-      "A face recognition-based attendance system, capable of performing 1,000 comparisons per second, ensuring rapid and accurate attendance tracking.",
-    imageUrl: faceTagImage,
-    gitUrl: "https://github.com/Rishabh3112002/FaceTag",
+      "A student opportunities app built with a university team. I designed the backend and built most of the React Native frontend, ranking each feed with pgvector embeddings and user interactions. Stress tested with 5,000 simulated users on an 8GB MacBook Air, with a 500ms refresh latency.",
+    tech: ["FastAPI", "PostgreSQL", "pgvector", "React Native", "Docker"],
+    imageUrl: stuverseImage,
+    liveUrl: "https://stuverse-app.com/",
+    gitUrl: "",
   },
   {
-    title: "DwarfURL",
+    title: "GearGPT",
     content:
-      "DwarfURL streamlines link-sharing by automatically condensing lengthy URLs into concise, user-friendly links. With customization options and seamless integration across various platforms, it enhances user experience, saves time, and provides basic analytics for tracking link performance.",
-    imageUrl: dwarfUrlImage,
-    gitUrl: "https://github.com/Rishabh3112002/DwarfURL",
+      "A GPT-style language model that writes short stories, trained on the ROCStories dataset. I wrote the transformer from scratch in PyTorch to understand how language models work under the hood.",
+    tech: ["Python", "PyTorch"],
+    imageUrl: gearGptImage,
+    liveUrl: "",
+    gitUrl: "",
   },
   {
-    title: "Face Mask Detection",
+    title: "forg",
     content:
-      "Employing computer vision and deep learning, the face mask detection project automatically identifies mask-wearing individuals in images or videos, aiding in enforcing face mask regulations across various settings, ensuring public health compliance.",
-    imageUrl: faceMaskImage,
-    gitUrl: "https://github.com/Rishabh3112002/face_mask_detection",
-  },
-  {
-    title: "Suicidal Text Classification",
-    content:
-      "Suicidal text classification involves using natural language processing and machine learning to identify text or social media posts that indicate suicidal thoughts or behaviors, aiding in early intervention and mental health support.",
-    imageUrl: suicidalTextImage,
-    gitUrl: "https://github.com/Rishabh3112002/suicidal-text-detection-api",
+      "A command-line tool that sets up a new Python project in one command, with a clean src layout and an optional PostgreSQL or MySQL database. Built on top of uv and published on npm as forg-cli.",
+    tech: ["Node.js", "uv", "npm"],
+    imageUrl: forgImage,
+    liveUrl: "https://www.npmjs.com/package/forg-cli",
+    gitUrl: "https://github.com/Rishabh3112002/forg",
   },
 ];
 
