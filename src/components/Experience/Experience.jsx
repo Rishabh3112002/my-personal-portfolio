@@ -31,9 +31,6 @@ const Experience = ({ slides }) => {
         <ol className="experience-list">
           {slides.map((slide) => (
             <li key={`${slide.company}-${slide.duration}`} className="experience-item">
-              <span className="experience-pin" aria-hidden="true">
-                <LocationPinIcon className="experience-pin-icon" />
-              </span>
               <article className="experience-card">
                 <div className="experience-meta">
                   <h3 className="experience-company">{slide.company}</h3>
