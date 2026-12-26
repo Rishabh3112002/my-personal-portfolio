@@ -1,0 +1,146 @@
+.education-main {
+  background-color: var(--bg);
+}
+
+.education-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.education-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.education-item::before {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  left: calc(0.5rem - 0.3125rem);
+  z-index: 1;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 80, 1, 0.16);
+}
+
+.education-item::after {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  bottom: -2.1rem;
+  left: 0.5rem;
+  width: 1px;
+  background-color: rgba(179, 174, 168, 0.2);
+}
+
+.education-item:last-child::after {
+  display: none;
+}
+
+.education-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.education-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-hover);
+}
+
+.education-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.education-institution {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.education-degree {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+  line-height: 1.4;
+  color: var(--accent-soft);
+}
+
+.education-duration {
+  margin-top: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.education-location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.education-location-icon {
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--accent-soft);
+}
+
+.education-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.4vw + 0.92rem, 1.125rem);
+  line-height: 1.62;
+  color: var(--text-soft);
+}
+
+.education-desc li::marker {
+  color: var(--accent-soft);
+}
+
+@media (max-width: 760px) {
+  .education-item {
+    padding-left: 1.5rem;
+  }
+
+  .education-item::before {
+    left: calc(0.28rem - 0.3125rem);
+  }
+
+  .education-item::after {
+    left: 0.28rem;
+  }
+
+  .education-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

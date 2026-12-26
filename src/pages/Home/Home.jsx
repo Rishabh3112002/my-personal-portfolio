@@ -7,8 +7,10 @@ import About from "../../components/About/About";
 import Projects from "../../components/Projects/Projects";
 import Skills from "../../components/Skills/Skills";
 import Experience from "../../components/Experience/Experience";
+import Education from "../../components/Education/Education";
 import projects from "../../models/projects";
 import experiences from "../../models/experiences";
+import education from "../../models/education";
 import Contacts from "../../components/Contacts/Contacts";
 import SocialFab from "../../components/SocialFab/SocialFab";
 import SEO from "../../components/SEO/SEO";
@@ -48,6 +50,7 @@ function Home() {
             <Landing />
             <About />
             <Experience slides={experiences} />
+            <Education items={education} />
             <Skills />
             <Projects slides={projects} />
             <Contacts />
