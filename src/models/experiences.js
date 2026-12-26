@@ -1,7 +1,7 @@
 const experiences = [
   {
     company: "Mantika",
-    role: "Software Engineer (Part-time)",
+    role: "Software Engineer",
     location: "Remote, Australia",
     content: [
       "Sped up a preprocessor by 3 to 5 times by replacing a costly NumPy call.",
