@@ -115,7 +115,7 @@ function About() {
             <div className="about-resume">
               <a
                 className="resume"
-                href="https://drive.google.com/file/d/1uAf8DEjCimInpoEXN6NTlfawlx7EaKD3/view?usp=sharing"
+                href="/Rishabh-Kathiravan-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
               >
