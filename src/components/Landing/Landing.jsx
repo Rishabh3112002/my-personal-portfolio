@@ -22,10 +22,15 @@ function Landing() {
           </span>
           ML Engineer
         </p>
+
+        <p className="landing-status">
+          <span className="landing-status-dot" aria-hidden="true"></span>
+          Available for work
+        </p>
       </div>
 
       <a href="#about" className="scroll-cue">
-        <span>See my work</span>
+        <span>Explore more</span>
         <svg
           className="scroll-cue-icon"
           viewBox="0 0 24 24"

@@ -2,7 +2,7 @@ const experiences = [
   {
     company: "Mantika",
     role: "Software Engineer (Part-time)",
-    location: "Remote",
+    location: "Remote, Australia",
     content: [
       "Sped up a preprocessor by 3 to 5 times by replacing a costly NumPy call.",
       "Improved fraud detection accuracy by about 10% for a major e-commerce client by automating data collection in BigQuery.",
@@ -37,6 +37,7 @@ const experiences = [
   {
     company: "CASS AIOT",
     role: "Computer Vision Intern",
+    location: "Remote, India",
     content: [
       "Achieved 96.95% accuracy in object tracking and line-crossing detection by building and training custom computer vision models.",
       "Reached 93% accuracy in crate detection and item counting by taking a model from design through to deployment.",
