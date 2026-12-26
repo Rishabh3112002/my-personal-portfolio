@@ -66,8 +66,8 @@ function ProjectCard({ slide }) {
         )}
 
         <div className="project-links">
-          <ProjectLink href={slide.liveUrl} label="View project" title={slide.title} />
-          <ProjectLink href={slide.gitUrl} label="View code" title={slide.title} />
+          <ProjectLink href={slide.liveUrl} label={slide.liveLabel || "View project"} title={slide.title} />
+          <ProjectLink href={slide.gitUrl} label={slide.gitLabel || "View code"} title={slide.title} />
         </div>
       </div>
     </article>

@@ -1,6 +1,7 @@
 import stuverseImage from "../assets/projects/stuverse.webp";
 import gearGptImage from "../assets/projects/geargpt.webp";
 import forgImage from "../assets/projects/forg.webp";
+import poseImage from "../assets/projects/pose.webp";
 
 const projects = [
   {
@@ -10,6 +11,16 @@ const projects = [
     tech: ["FastAPI", "PostgreSQL", "pgvector", "React Native", "Docker"],
     imageUrl: stuverseImage,
     liveUrl: "https://stuverse-app.com/",
+    gitUrl: "",
+  },
+  {
+    title: "Enhancing Exercise Form",
+    content:
+      "A published IEEE paper I co-authored on using pose estimation to correct exercise form in real time.",
+    tech: ["Computer Vision", "Pose Estimation", "IEEE Publication"],
+    imageUrl: poseImage,
+    liveUrl: "https://ieeexplore.ieee.org/abstract/document/10522133",
+    liveLabel: "Read paper",
     gitUrl: "",
   },
   {

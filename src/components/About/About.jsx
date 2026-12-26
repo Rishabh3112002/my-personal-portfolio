@@ -105,9 +105,9 @@ function About() {
           </div>
 
           <div className="about-copy">
-            <p className="about-text">
+            <div className="about-text">
               <p>
-                Hi, I'm Rishabh, a software engineer and ML engineer based in Australia.
+                Hi, I&apos;m Rishabh, a software engineer and ML engineer based in Australia.
               </p>
               <p>
                 I build AI systems from the model up to the product around it, with a focus
@@ -115,21 +115,21 @@ function About() {
                 web and mobile apps, and the occasional piece of hardware.
               </p>
               <p>
-                I've spent 3+ years doing this professionally, co-authored an IEEE paper on
-                real-time pose estimation, and built a GPT-style language model from scratch
-                to understand how it really works. I'm also completing a Master of Computing
-                at ANU.
+                I&apos;ve spent 3+ years doing this professionally, co-authored an IEEE paper
+                on real-time pose estimation, and built a GPT-style language model from
+                scratch to understand how it really works. I&apos;m also completing a Master
+                of Computing at ANU.
               </p>
               <p>
-                I care about using AI where it solves a real problem, and leaving it out
-                where it doesn't.
+                I like finding problems worth solving, then building the whole solution.
+                Sometimes that means AI, and sometimes it means leaving AI out.
               </p>
               <p>
                 It all started at age 5 with Dangerous Dave and Prince of Persia. These days,
-                when I'm not coding, I'm usually 3D printing something, working with wood, or
-                shooting hoops.
+                when I&apos;m not coding, I&apos;m usually 3D printing something, working with
+                wood, or shooting hoops.
               </p>
-            </p>
+            </div>
 
             <div className="about-resume">
               <a

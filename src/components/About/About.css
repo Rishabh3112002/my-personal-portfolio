@@ -93,6 +93,10 @@
   text-align: left;
 }
 
+.about-text p + p {
+  margin-top: 1.25rem;
+}
+
 .about-resume {
   display: flex;
   flex-wrap: wrap;
