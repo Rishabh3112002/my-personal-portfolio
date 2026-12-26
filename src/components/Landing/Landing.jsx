@@ -16,7 +16,7 @@ function Landing() {
         </div>
 
         <p className="landing-role">
-          Software Developer
+          Software Engineer
           <span className="landing-slash" aria-hidden="true">
             /
           </span>
