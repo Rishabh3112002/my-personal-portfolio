@@ -6,7 +6,7 @@ const education = [
     content: [
       "Focus: Artificial Intelligence and Machine Learning.",
     ],
-    duration: "Expected graduation: December 2026",
+    duration: "In progress",
   },
   {
     institution: "Guru Gobind Singh Indraprastha University",

@@ -34,8 +34,8 @@ function Home() {
   return (
     <>
       <SEO
-        title="Rishabh Kathiravan | Software Developer & AI Engineer"
-        description="Australian-based Software Developer & AI Engineer Rishabh Kathiravan specializes in computer vision, natural language processing and deep learning, turning cool ideas into scalable AI models and software."
+        title="Rishabh Kathiravan | Software Engineer & ML Engineer"
+        description="Rishabh Kathiravan is an Australian-based Software Engineer & ML Engineer specializing in computer vision, natural language processing and deep learning. Explore his projects, skills and work experience building scalable AI models and software."
       />
       <a className="skip-link" href="#main-content">
         Skip to content
