@@ -37,7 +37,7 @@ function SEO({ title, description, path = "/" }) {
 
     return () => {
       // Optionally restore default title on unmount
-      document.title = "Rishabh Kathiravan | Software Developer & AI Engineer";
+      document.title = "Rishabh Kathiravan | Software Engineer & ML Engineer";
     };
   }, [title, description, path]);
 

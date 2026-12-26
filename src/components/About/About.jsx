@@ -106,10 +106,29 @@ function About() {
 
           <div className="about-copy">
             <p className="about-text">
-              Hi, I'm Rishabh, a software developer and AI engineer based in Australia.
-              I build AI systems from the model up to the product around it, with a focus on computer vision and natural language processing. I've spent 3+ years doing this professionally, co-authored an IEEE paper on real-time pose estimation, and built a GPT-style language model from scratch to understand how it really works. I'm also completing a Master of Computing at ANU.
-              I care about using AI where it solves a real problem, and leaving it out where it doesn't.
-              It all started at age 5 with Dangerous Dave and Prince of Persia. These days, when I'm not coding, I'm usually 3D printing something, working with wood, or shooting hoops.
+              <p>
+                Hi, I'm Rishabh, a software engineer and ML engineer based in Australia.
+              </p>
+              <p>
+                I build AI systems from the model up to the product around it, with a focus
+                on computer vision and natural language processing. I also build backends,
+                web and mobile apps, and the occasional piece of hardware.
+              </p>
+              <p>
+                I've spent 3+ years doing this professionally, co-authored an IEEE paper on
+                real-time pose estimation, and built a GPT-style language model from scratch
+                to understand how it really works. I'm also completing a Master of Computing
+                at ANU.
+              </p>
+              <p>
+                I care about using AI where it solves a real problem, and leaving it out
+                where it doesn't.
+              </p>
+              <p>
+                It all started at age 5 with Dangerous Dave and Prince of Persia. These days,
+                when I'm not coding, I'm usually 3D printing something, working with wood, or
+                shooting hoops.
+              </p>
             </p>
 
             <div className="about-resume">

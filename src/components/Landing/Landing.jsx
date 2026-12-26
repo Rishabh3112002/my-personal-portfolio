@@ -20,12 +20,12 @@ function Landing() {
           <span className="landing-slash" aria-hidden="true">
             /
           </span>
-          AI Engineer
+          ML Engineer
         </p>
       </div>
 
       <a href="#about" className="scroll-cue">
-        <span>Scroll</span>
+        <span>See my work</span>
         <svg
           className="scroll-cue-icon"
           viewBox="0 0 24 24"
