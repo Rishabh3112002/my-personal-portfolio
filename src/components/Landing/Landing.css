@@ -1,61 +1,155 @@
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Judson:ital,wght@0,400;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Judson:ital,wght@0,400;0,700;1,400&display=swap');
-
 .landing {
-  height: 100vh; /* Sets the height to be equal to the viewport height */
-  background-color: #231F20; /* Background color */
-  color: white; /* Text color */
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7rem 0 5.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-.name {
-  font-family: "Italiana", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 6vw;
-  margin-bottom: 0px;
+.landing-content {
+  position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.position {
-  font-family: "Judson", serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 2.4vw;
-  margin-top: 0px;
-  z-index: 2;
+.landing-name-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
 }
 
-.circle {
+/* Two brand orbs centred on the name and slightly overlapping. */
+.landing-orbs {
   position: absolute;
-  width: 35%;
-  aspect-ratio: 1/1;
-  /* height: 450px; */
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.landing-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35vw;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background-color: #FFFFFF;
+  filter: blur(64px);
 }
 
-.circle1 {
-  background-color: #FF5001;
-  left: 18%;
+/* Each orb's centre sits ±38% of its diameter from the name's centre,
+   so the pair overlaps by roughly a quarter of its width. */
+.landing-orb-orange {
+  background-color: var(--accent);
+  opacity: 0.4;
+  transform: translate(-88%, -50%);
+}
+
+.landing-orb-grey {
+  background-color: var(--text-muted);
+  opacity: 0.24;
+  transform: translate(-12%, -50%);
+}
+
+.landing-name {
+  position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 9vw, 6.75rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: var(--text);
 }
 
-.circle2 {
-  background-color: #B3AEA8;
-  right: 18%;
-  z-index: 1;
+.landing-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.125rem, 2.1vw, 1.625rem);
+  line-height: 1.4;
+  color: var(--text-soft);
 }
 
-.arrow-container {
+.landing-slash {
+  font-style: normal;
+  color: var(--accent-soft);
+}
+
+.scroll-cue {
   position: absolute;
-  bottom: 20px;
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  transform: translateX(-50%);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
 }
 
-.arrow-svg {
-  width: 40px;
-  height: 40px;
+.scroll-cue:hover {
+  color: var(--text);
+}
+
+.scroll-cue-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: scroll-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .landing-orb {
+    filter: none;
+    opacity: 0.14;
+  }
+}
+
+@media (max-width: 560px) {
+  .landing-orb {
+    filter: blur(48px);
+  }
 }

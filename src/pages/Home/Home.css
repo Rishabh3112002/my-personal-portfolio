@@ -1,46 +1,30 @@
 .home-page-main {
-  width: 100% !important;
-  height: 600vh;
-  background-color: #231F20;
-  color: #FFFFFF;
-  transition-duration: 5s;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .home-page {
-  width: 100% !important;
-  height: 500vh; 
-  background-color: #231F20;
-  color: #FFFFFF;
-  transition: opacity 2s ease-in-out;
+  position: relative;
+  width: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  animation: page-in 0.6s ease both;
 }
 
-.mouse-tracker {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 2px solid #B3AEA8;
-  pointer-events: none;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.home-page:focus {
+  outline: none;
 }
 
-.mouse-tracker-centre {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: #FF5001;
-  border: 1px solid #FF5001;
-  pointer-events: none;
-  z-index: 10000;
-}
-
-@media (max-width: 768px) {
-  .mouse-tracker {
+@keyframes page-in {
+  from {
     opacity: 0;
+    transform: translateY(8px);
   }
-  .mouse-tracker-centre {
-    transform: scale(0);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

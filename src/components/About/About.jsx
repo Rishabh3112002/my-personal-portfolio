@@ -1,32 +1,56 @@
-import React from "react";
 import "./About.css";
 import Spline from "@splinetool/react-spline";
 
 function About() {
   return (
-    <div id="about" className="about-main">
-      <div className="about-title">
-        ~About~
-      </div>
-      <div className="about">
-        <div className="about-image-container">
-          <Spline scene="https://prod.spline.design/PH5mqG7HXkp3kme5/scene.splinecode" />
+    <section id="about" className="about-main section" aria-labelledby="about-title">
+      <div className="site-container">
+        <header className="section-header">
+          <h2 id="about-title" className="section-title">
+            About
+          </h2>
+        </header>
+
+        <div className="about">
+          <div className="about-image-container" aria-hidden="true">
+            <Spline scene="https://prod.spline.design/PH5mqG7HXkp3kme5/scene.splinecode" />
+          </div>
+
+          <div className="about-copy">
+            <p className="about-text">
+              Hi, I'm Rishabh, a software developer and AI engineer based in Australia.
+              I build AI systems from the model up to the product around it, with a focus on computer vision and natural language processing. I've spent 3+ years doing this professionally, co-authored an IEEE paper on real-time pose estimation, and built a GPT-style language model from scratch to understand how it really works. I'm also completing a Master of Computing at ANU.
+              I care about using AI where it solves a real problem, and leaving it out where it doesn't.
+              It all started at age 5 with Dangerous Dave and Prince of Persia. These days, when I'm not coding, I'm usually 3D printing something, working with wood, or shooting hoops.
+            </p>
+
+            <div className="about-resume">
+              <a
+                className="resume"
+                href="https://drive.google.com/file/d/1uAf8DEjCimInpoEXN6NTlfawlx7EaKD3/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View my resume
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
-        <p className="about-text">
-          Hello! I am Rishabh, an Australian-based Software Developer & AI
-          Engineer. My love affair with computers started at the age of 5
-          with classics like "Dangerous Dave" and "Prince of Persia." Fast
-          forward to today, and I'm all about turning cool ideas into code,
-          crafting scalable AI models in Computer Vision and Natural Language
-          Processing, and all that without using fancy Language models! With over 3
-          years of professional experience and an ongoing postgrad
-          degree, I'm all about diving into challenging projects and making
-          them work. When I'm not in coding mode, you'll find me
-          binge-watching anime or shooting hoops on the basketball court.
-          Let's create something awesome together!<br></br><br></br>Resume: <a className="resume" href="https://drive.google.com/file/d/124fAKvMCySGU-LrikWjt7-8kkv8PLgMh/view?usp=sharing" target="_blank">Click here!</a>
-        </p>
       </div>
-    </div>
+    </section>
   );
 }
 

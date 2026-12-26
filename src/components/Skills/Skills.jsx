@@ -1,67 +1,30 @@
-import React from "react";
 import "./Skills.css";
+import skills from "../../models/skills";
 
 function Skills() {
   return (
-    <div id="skill" className="skill-main">
-      <div className="skill-title">
-        ~Skills~
-      </div>
-      <div className="skills">
-        <div className="programming">
-          <h1 className="head">Programming</h1>
-          <div className="skill-list">
-            <p className="skill-list-name">
-              Python
-              <br />
-              JavaScript
-              <br />
-              SQL
-              <br />
-              Bash
-              <br />
-              C/C++
-            </p>
-          </div>
-        </div>
-        <div className="sep1"></div>
-        <div className="technologies">
-          <h1 className="head">Technologies</h1>
-          <div className="skill-list">
-            <p className="skill-list-name">
-              PyTorch
-              <br />
-              TensorFlow
-              <br />
-              NodeJS
-              <br />
-              Git/GitHub
-              <br />
-              MySQl
-              <br />
-              AWS
-            </p>
-          </div>
-        </div>
-        <div className="sep2"></div>
-        <div className="softskills">
-          <h1 className="head">Soft Skills</h1>
-          <div className="skill-list">
-            <p className="skill-list-name">
-              Problem Solving
-              <br />
-              Communicatoin
-              <br />
-              Teamwork
-              <br />
-              Flexibility
-              <br />
-              Adaptability
-            </p>
-          </div>
+    <section id="skill" className="skill-main section" aria-labelledby="skills-title">
+      <div className="site-container">
+        <header className="section-header">
+          <h2 id="skills-title" className="section-title">
+            Skills
+          </h2>
+        </header>
+
+        <div className="skills-grid">
+          {skills.map((group) => (
+            <article key={group.title} className="skill-card">
+              <h3 className="skill-card-title">{group.title}</h3>
+              <ul className="skill-tags">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

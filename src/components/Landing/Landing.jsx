@@ -1,18 +1,46 @@
-import React from "react";
 import "./Landing.css";
-import arrowSvg from "../../assets/arrow.svg";
 
 function Landing() {
   return (
-    <div id="land" className="landing">
-      <div className="circle circle1"></div>
-      <div className="circle circle2"></div>
-      <h1 className="name">Rishabh Kathiravan</h1>
-      <p className="position">Software Developer/AI Engineer</p>
-      <a href="#about" className="arrow-container">
-        <img src={arrowSvg} alt="Double Arrow" className="arrow-svg" />
+    <section id="land" className="landing" aria-labelledby="hero-title">
+      <div className="landing-content site-container">
+        <div className="landing-name-wrap">
+          <div className="landing-orbs" aria-hidden="true">
+            <div className="landing-orb landing-orb-orange"></div>
+            <div className="landing-orb landing-orb-grey"></div>
+          </div>
+          <h1 id="hero-title" className="landing-name">
+            <span>Rishabh</span>
+            <span>Kathiravan</span>
+          </h1>
+        </div>
+
+        <p className="landing-role">
+          Software Developer
+          <span className="landing-slash" aria-hidden="true">
+            /
+          </span>
+          AI Engineer
+        </p>
+      </div>
+
+      <a href="#about" className="scroll-cue">
+        <span>Scroll</span>
+        <svg
+          className="scroll-cue-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
       </a>
-    </div>
+    </section>
   );
 }
 

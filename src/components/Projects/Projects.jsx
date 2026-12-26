@@ -1,36 +1,58 @@
-import React from "react";
 import "./Projects.css";
-import Carousel from "react-bootstrap/Carousel";
 
 const Projects = ({ slides }) => {
   return (
-    <div id="proj" className="project-main">
-      <div className="project">~Projects~</div>
-      <div className="custom-carousel-container">
-        <Carousel className="custom-carousel">
-          {slides.map((slide, index) => (
-            <Carousel.Item key={index}>
-              <div className="carousel-item-div">
-                <div className="carousel-item-content">
-                  <div className="project-image-code">
-                    <a className="code-button" href={slide.gitUrl} target='_blank'>code</a>
-                    <img
-                      className="project-image"
-                      src={slide.imageUrl}
-                    />
-                    
-                  </div>
-                  <div className="project-info">
-                    <h5 className="project-title">{slide.title}</h5>
-                    <p className="project-desc">{slide.content}</p>
-                  </div>
-                </div>
+    <section id="proj" className="project-main section" aria-labelledby="projects-title">
+      <div className="site-container">
+        <header className="section-header">
+          <h2 id="projects-title" className="section-title">
+            Projects
+          </h2>
+        </header>
+
+        <div className="projects-grid">
+          {slides.map((slide) => (
+            <article key={slide.title} className="project-card">
+              <div className="project-media">
+                <img
+                  className="project-image"
+                  src={slide.imageUrl}
+                  alt={`${slide.title} project preview`}
+                  loading="lazy"
+                />
               </div>
-            </Carousel.Item>
+
+              <div className="project-body">
+                <h3 className="project-title">{slide.title}</h3>
+                <p className="project-desc">{slide.content}</p>
+                <a
+                  className="project-link"
+                  href={slide.gitUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View
+                  <span className="sr-only"> for {slide.title}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </article>
           ))}
-        </Carousel>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,89 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Judson:ital,wght@0,400;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Judson:ital,wght@0,400;0,700;1,400&display=swap');
-
 .skill-main {
-  height: 100vh;
-  display: flex; /* Use flexbox */
-  flex-direction: column; /* Arrange divs in a column */
-  align-items: center;
+  background-color: var(--bg);
 }
 
-.skill-title {
-  padding-top: 8%;
-  padding-bottom: 5%;
-  font-family: "Italiana", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 5.4vw;
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.skills {
-  height: 60%;
-  width: 80%;
-  border: 1px solid #B3AEA8;
-  border-radius: 15px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-}
-
-.programming {
-  height: 100%;
-  width: 33%;
+.skill-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.sep1 {
-  background-color: #FF5001;
-  height: 70%;
-  width: 1px;
+.skill-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-hover);
 }
 
-.technologies {
-  height: 100%;
-  width: 33%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.sep2 {
-  background-color: #FF5001;
-  height: 70%;
-  width: 1px;
-}
-
-.softskills {
-  height: 100%;
-  width: 33%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.head {
-  padding-top: 5%;
-  height: 10%;
-  font-family: "Judson", sans-serif;
-  font-weight: bold;
-  font-style: normal;
-  font-size: 4vmin;
-}
-
-.skill-list {
-  height: 90%;
+.skill-card-title {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.25;
+  color: var(--text);
 }
 
-.skill-list-name {
-  font-family: "Judson", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 4vmin;
-  text-align: center;
+.skill-card-title::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(179, 174, 168, 0.2);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+
+.soft-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 1.65rem) clamp(1.35rem, 3vw, 1.85rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+}
+
+.soft-skills-title {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,121 +1,126 @@
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Judson:ital,wght@0,400;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Judson:ital,wght@0,400;0,700;1,400&display=swap');
-
 .experience-main {
-  display: flex;
-  height: 100vh;
-  flex-direction: column;
-  align-items: center;
+  background-color: var(--bg);
 }
 
-.experience {
-  padding-top: 8%;
-  padding-bottom: 5%;
-  font-family: "Italiana", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 5.4vw;
-}
-
-.custom-carousel-container {
-  width: 100%;
-  margin: 0 auto;
-}
-
-.custom-carousel {
-  padding: 20px;
-}
-
-.carousel-item-div {
-  background-color: transparent;
-  height: 50vh;
-  text-align:center;
+.experience-list {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
 }
 
-.carousel-item-content {
-  background-color: transparent;
-  height: 50vh;
-  width: 80%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+.experience-item {
+  position: relative;
+  padding-left: 2rem;
 }
 
-.experience-company-role {
-  height: 90%;
-  width: 30%;
-  border-radius: 15px;
-  object-fit:contain;
-  left: 0px;
+.experience-item::before {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  left: 0.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 80, 1, 0.16);
+}
+
+.experience-item::after {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  bottom: -2.1rem;
+  left: 0.5rem;
+  width: 1px;
+  background-color: rgba(179, 174, 168, 0.2);
+}
+
+.experience-item:last-child::after {
+  display: none;
+}
+
+.experience-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.experience-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-hover);
+}
+
+.experience-meta {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  align-items: flex-start;
+  gap: 0.35rem;
 }
 
 .experience-company {
-  font-family: "Judson", serif;
-  font-weight: bold;
-  font-style: normal;
-  font-size: 3.2vw;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--text);
 }
 
 .experience-role {
-  padding-bottom: 10%;
-  font-family: "Judson", serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 2vw;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+  line-height: 1.4;
+  color: var(--accent-soft);
 }
 
 .experience-duration {
-  font-family: "Judson", serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 1.3vw;
-}
-
-.experience-info {
-  height: 90%;
-  width: 70%;
-  flex-grow: 3;
-  margin-left: 2%;
-  display: flex;
-  text-align:justify;
-  justify-content: center;
-  /* align-items: center; */
-  flex-direction: column;
-  z-index: 10;
+  margin-top: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .experience-desc {
-  font-family: "Judson", serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 1.4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.4vw + 0.92rem, 1.125rem);
+  line-height: 1.62;
+  color: var(--text-soft);
 }
 
-@media (max-width: 768px) {
-  .experience {
-    padding-top: 12%;
-    padding-bottom: 8%;
-    font-size: 6vw;
+.experience-desc li::marker {
+  color: var(--accent-soft);
+}
+
+@media (max-width: 760px) {
+  .experience-item {
+    padding-left: 1.5rem;
   }
 
-  .experience-desc {
-    font-size: 3vw;
+  .experience-item::before {
+    left: 0;
   }
 
-  .carousel-item-div {
-    height: 70vh; /* Adjust height for smaller screens */
+  .experience-item::after {
+    left: 0.28rem;
   }
 
-  .experience-info {
-    width: 50%;
+  .experience-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
